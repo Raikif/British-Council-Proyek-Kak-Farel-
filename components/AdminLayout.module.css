@@ -1,0 +1,230 @@
+.page {
+  --bg-primary: #EAEAEA;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F4F5F5;
+  --bg-hover: #DDE1E2;
+  --text-primary: #252A34;
+  --text-secondary: #4D545F;
+  --text-muted: #777D86;
+  --text-inverse: #FFFFFF;
+  --border-primary: #D5D8DB;
+  --border-secondary: #BFC4C9;
+  --border-focus: #71CBD4;
+  --accent-primary: #F6872E;
+  --accent-primary-hover: #D96E1A;
+  --accent-primary-light: #FFE8C9;
+  --accent-secondary: #71CBD4;
+  --accent-secondary-light: #E2F4F8;
+  --accent-tertiary: #F16254;
+  --accent-success: #71CBD4;
+  --accent-success-light: #E2F4F8;
+  --accent-warning: #F36F2B;
+  --accent-warning-light: #FFECCC;
+  --accent-error: #F16254;
+  --accent-error-light: #FFE3DE;
+  --accent-info: #71CBD4;
+  --accent-info-light: #E2F4F8;
+  --gradient-primary: #F6872E;
+  --gradient-hero: #71CBD4;
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 256px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-primary);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(37, 42, 52, 0.06);
+  transition: transform var(--transition-base);
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 850;
+  font-style: italic;
+  line-height: 1;
+}
+
+.brandName {
+  color: var(--text-primary);
+  font-size: 1.08rem;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+}
+
+.brandName span {
+  color: var(--accent-primary);
+}
+
+.adminLabel {
+  color: var(--text-muted);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.navList {
+  list-style: none;
+  padding: 1rem 0.75rem;
+  margin: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  margin-bottom: 0.25rem;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.navLink:hover {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.navLink.active {
+  background: var(--accent-primary-light);
+  color: var(--accent-primary);
+  box-shadow: inset 3px 0 0 var(--accent-primary);
+}
+
+.navText {
+  flex: 1;
+}
+
+.sidebarFooter {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border-primary);
+  background: var(--bg-secondary);
+}
+
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  justify-content: center;
+  padding: 0.7rem 1rem;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.logoutBtn:hover {
+  background: var(--accent-secondary-light);
+  color: var(--text-primary);
+  border-color: var(--accent-secondary);
+}
+
+.mobileToggle {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 300;
+  width: 42px;
+  height: 42px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-md);
+}
+
+.mobileToggle:hover {
+  background: var(--bg-hover);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 256px;
+  padding: 2rem clamp(1.5rem, 3vw, 3rem);
+}
+
+.content {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.backdrop {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .mobileToggle {
+    display: flex;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 4.25rem 1rem 1.5rem;
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    display: block;
+    border: 0;
+    background: rgba(37, 42, 52, 0.36);
+  }
+}

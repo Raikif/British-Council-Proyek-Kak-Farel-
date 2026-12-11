@@ -5,17 +5,42 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "migrate:mongo-export": "node --env-file=.env.local scripts/import-mongo-export-to-supabase.mjs",
+    "migrate:gridfs-export": "node --env-file=.env.local scripts/import-gridfs-export-to-supabase.mjs"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@react-spring/three": "^10.1.2",
+    "@react-spring/web": "^10.1.2",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "@supabase/supabase-js": "^2.119.0",
+    "@types/jsonwebtoken": "^9.0.10",
+    "animejs": "^4.5.0",
+    "aos": "^2.3.4",
+    "exceljs": "^4.4.0",
+    "gsap": "^3.15.1",
+    "jsonwebtoken": "^9.0.3",
+    "lottie-react": "^3.1.2",
+    "motion": "^14.12.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sharp": "^0.35.5",
+    "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/aos": "^3.0.8",
+    "@types/gsap": "^1.20.2",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
     "typescript": "^5"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
   }
 }

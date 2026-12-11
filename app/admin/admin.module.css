@@ -1,0 +1,543 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dashboardHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.dashboardEyebrow {
+  margin: 0 0 0.45rem;
+  color: var(--accent-primary);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.dashboardTitle {
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+  font-weight: 820;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.045em;
+}
+
+.dashboardSubtitle {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0;
+}
+
+.btnAdd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  border: 1px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: all var(--transition-fast);
+}
+
+.btnAdd:hover {
+  background: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: all var(--transition-fast);
+}
+
+.btnSecondary:hover {
+  border-color: var(--accent-secondary);
+  background: var(--accent-secondary-light);
+  color: var(--text-primary);
+}
+
+.courseOverview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  overflow: hidden;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(112deg, var(--bg-secondary) 0%, var(--bg-secondary) 68%, var(--accent-secondary-light) 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.courseOverviewMain {
+  padding: 1.5rem 1.65rem;
+}
+
+.courseStatusLine {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text-secondary);
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-secondary);
+  box-shadow: 0 0 0 3px var(--accent-secondary-light);
+}
+
+.statusDot[data-status='closed'],
+.statusDot[data-status='maintenance'] {
+  background: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-light);
+}
+
+.statusDot[data-status='draft'],
+.statusDot[data-status='review'],
+.statusDot[data-status='unset'] {
+  background: var(--text-muted);
+  box-shadow: none;
+}
+
+.statusDivider {
+  width: 1px;
+  height: 14px;
+  margin: 0 0.2rem;
+  background: var(--border-secondary);
+}
+
+.courseOverviewTitle {
+  margin: 0.7rem 0 0;
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.courseOverviewCopy {
+  max-width: 620px;
+  margin: 0.35rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.courseOverviewAside {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.25rem 1.5rem;
+  border-left: 1px solid rgba(8, 217, 214, 0.24);
+}
+
+.asideLabel,
+.ratingCaption {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.ratingValue {
+  margin-top: 0.2rem;
+  color: var(--text-primary);
+  font-size: 1.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ratingValue span {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.ratingCaption {
+  margin-top: 0.1rem;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.statCard {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.statCard::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--accent-secondary);
+  content: '';
+}
+
+.statCard:nth-child(2)::before {
+  background: var(--accent-primary);
+}
+
+.statCard:nth-child(3)::before {
+  background: var(--accent-tertiary);
+}
+
+.statValue {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 1.8rem;
+  font-weight: 820;
+  color: var(--text-primary);
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.statNote {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.73rem;
+}
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.moduleList,
+.lessonList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.moduleRow,
+.lessonRow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.moduleIndex {
+  display: grid;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--accent-secondary-light);
+  color: var(--accent-info);
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.moduleInfo,
+.lessonInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.moduleInfo strong,
+.lessonInfo strong {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 0.83rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moduleInfo span,
+.lessonInfo span {
+  overflow: hidden;
+  margin-top: 0.12rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moduleCount,
+.lessonType {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.lessonMarker {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+}
+
+.lessonRow:nth-child(even) .lessonMarker {
+  background: var(--accent-secondary);
+}
+
+.sectionFooter {
+  padding: 0.8rem 1.15rem;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.5rem 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.emptyState strong {
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+.quickLinks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+}
+
+.quickLinksEyebrow {
+  color: var(--accent-primary);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.quickLinks h2 {
+  margin: 0.2rem 0 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+.quickLinksActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.quickLinksActions a {
+  color: var(--accent-primary);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.quickLinksActions a:hover {
+  color: var(--accent-primary-hover);
+}
+
+.section {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.sectionTitle {
+  font-size: 1rem;
+  font-weight: 750;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.sectionDescription {
+  margin: 0.25rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.sectionLink {
+  color: var(--accent-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sectionLink:hover {
+  color: var(--accent-primary-hover);
+}
+
+.tableContainer {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  font-size: 0.69rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-primary);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.9rem 1rem;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.tableRow {
+  transition: background var(--transition-fast);
+}
+
+.tableRow:hover {
+  background: var(--bg-tertiary);
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.aktif {
+  background: var(--accent-success-light);
+  color: var(--accent-success);
+}
+
+.draft {
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+}
+
+.review {
+  background: var(--accent-warning-light);
+  color: var(--accent-warning);
+}
+
+.admin-loading {
+  padding: 3rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .dashboardHeader {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboardHeader {
+    flex-direction: column;
+  }
+
+  .headerActions,
+  .headerActions > a {
+    width: 100%;
+  }
+
+  .btnAdd {
+    width: 100%;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+  }
+
+  .courseOverview {
+    grid-template-columns: 1fr;
+  }
+
+  .courseOverviewMain {
+    padding: 1.25rem;
+  }
+
+  .courseOverviewAside {
+    padding: 0.9rem 1.25rem;
+    border-top: 1px solid var(--border-primary);
+    border-left: 0;
+  }
+
+  .dashboardGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .quickLinks {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
