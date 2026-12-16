@@ -452,6 +452,7 @@ ATURAN TEKNIS WAJIB:
 2. JANGAN gunakan pembungkus markdown seperti \`\`\`html atau penjelasan teks apa pun di luar kode. Kembalikan HANYA teks kode HTML murni yang dimulai dengan <!DOCTYPE html> dan diakhiri dengan </html>.
 3. Desain game harus RESPONSIF, MENARIK, RAMAH PENGGUNA, dan TIDAK menggunakan library eksternal yang membutuhkan instalasi.
 4. GUNAKAN HANYA DESIGN SYSTEM TOKENS di atas. JANGAN gunakan warna hardcode, spacing hardcode, atau font hardcode.
+5. JANGAN masukkan gambar dalam bentuk base64 (data:image/...). Gunakan HANYA atribut src yang menunjuk ke URL gambar aset yang tersedia di atas. Gunakan tag <img src="url_gambar_aset"> untuk menampilkan gambar.
 
 ${designTokens}
 
