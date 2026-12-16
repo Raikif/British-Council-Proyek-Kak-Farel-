@@ -9,6 +9,7 @@ import { ensureStudentSession } from '@/lib/student-session-client';
 import LessonDiscussion from './LessonDiscussion';
 import CourseTestimonialForm from './CourseTestimonialForm';
 import StudentNotifications from './StudentNotifications';
+import PptViewer from './PptViewer';
 import { useToast } from '@/components/Toast';
 import styles from './LessonPage.module.css';
 
@@ -1022,11 +1023,7 @@ const [sidebarOpen, setSidebarOpen] = useState(false);
             {currentLesson.type !== 'video' && currentLesson.type !== 'reading' && (
               <div className={styles.activityContent}>
                 {currentLesson.type === 'file' && currentLesson.fileUrl && (
-                  <p>
-                    <a href={currentLesson.fileUrl} download={currentLesson.fileName || true}>
-                      Unduh {currentLesson.fileName || 'materi'}
-                    </a>
-                  </p>
+                  <PptViewer fileUrl={currentLesson.fileUrl} fileName={currentLesson.fileName || 'Presentasi'} />
                 )}
 {currentLesson.type === 'quiz' && (
                   <section aria-label="Kuis" className={styles.quizSection}>

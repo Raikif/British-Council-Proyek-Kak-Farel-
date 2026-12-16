@@ -1370,3 +1370,21 @@
 .fileInput::file-selector-button:hover {
   background: var(--accent-secondary-hover);
 }
+
+.filePreview {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: var(--accent-primary-light);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+
+.filePreview svg {
+  flex-shrink: 0;
+  color: var(--accent-primary);
+}

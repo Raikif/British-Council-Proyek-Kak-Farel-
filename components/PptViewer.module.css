@@ -1,0 +1,76 @@
+.wrapper {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.875rem 1rem;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.icon {
+  font-size: 1.25rem;
+}
+
+.title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.iframe {
+  width: 100%;
+  height: 70vh;
+  min-height: 500px;
+  border: 0;
+  display: block;
+}
+
+.loading {
+  padding: 3rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.fallback {
+  padding: 1rem;
+  border-top: 1px solid var(--border-primary);
+  background: var(--bg-tertiary);
+  text-align: center;
+}
+
+.downloadLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  background: var(--accent-primary);
+  color: white;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.downloadLink:hover {
+  background: var(--accent-primary-hover);
+}
+
+@media (max-width: 768px) {
+  .iframe {
+    height: 50vh;
+    min-height: 350px;
+  }
+}

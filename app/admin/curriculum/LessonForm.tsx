@@ -174,6 +174,21 @@ export default function LessonForm({ moduleId, lessonId, initialData, onSaved, o
     showToast('success', 'Gambar berhasil diunggah');
   }
 
+  async function uploadLessonFile(file: File) {
+    const form = new FormData();
+    form.append('file', file);
+    const res = await fetch('/api/assets/upload', { method: 'POST', body: form });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Gagal mengunggah file');
+    const uploaded = Array.isArray(data.files) ? data.files[0] : data;
+    const url = uploaded?.url;
+    if (!url) throw new Error('URL file tidak diterima dari server');
+    updateContent('file_url', url);
+    updateContent('file_name', uploaded.originalName || file.name);
+    updateContent('file_size', `${Math.round(file.size / 1024)} KB`);
+    showToast('success', 'File berhasil diunggah');
+  }
+
   function updateContent(key: keyof LessonFormData['content'], value: string) {
     setForm(current => ({ ...current, content: { ...current.content, [key]: value } }));
   }
@@ -499,6 +514,27 @@ export default function LessonForm({ moduleId, lessonId, initialData, onSaved, o
                   onChange={(event) => updateContent('file_url', event.target.value)}
                   placeholder="https://example.com/file.pdf"
                 />
+              </div>
+              <div className={styles.formField}>
+                <label className={styles.fieldLabel}>Unggah File (PPT, PPTX, PDF)</label>
+                <input
+                  type="file"
+                  accept=".ppt,.pptx,.pdf"
+                  className={styles.fileInput}
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (file) uploadLessonFile(file);
+                  }}
+                />
+                {form.content.file_url && (
+                  <div className={styles.filePreview}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    <span>{form.content.file_name || 'File'} ({form.content.file_size || '?'})</span>
+                  </div>
+                )}
               </div>
               <div className={styles.formRow}>
                 <div className={styles.formField}>
