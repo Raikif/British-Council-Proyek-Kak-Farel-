@@ -15,7 +15,6 @@ type AdminRole = 'super_admin' | 'curriculum_ai_admin' | 'support_community_admi
 
 const navItems = [
   { name: 'Ringkasan', href: '/admin', roles: ['super_admin', 'curriculum_ai_admin', 'support_community_admin'] },
-  { name: 'Kursus', href: '/admin/courses', roles: ['super_admin', 'curriculum_ai_admin'] },
   { name: 'Metadata Kursus', href: '/admin/metadata', roles: ['super_admin', 'curriculum_ai_admin'] },
   { name: 'Kurikulum', href: '/admin/curriculum', roles: ['super_admin', 'curriculum_ai_admin'] },
   { name: 'Game Builder', href: '/admin/game-builder', roles: ['super_admin', 'curriculum_ai_admin'] },
