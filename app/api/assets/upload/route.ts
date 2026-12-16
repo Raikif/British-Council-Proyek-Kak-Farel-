@@ -33,7 +33,7 @@ export const POST = withAuth(async (req) => {
   const form = await req.formData();
   const files = form.getAll('file').filter((value): value is File => value instanceof File);
   if (!files.length) return json({ error: 'Tidak ada file yang diunggah' }, 400);
-  if (files.length > 20) return json({ error: 'Maksimal 20 file per unggahan' }, 400);
+  if (files.length > 50) return json({ error: 'Maksimal 50 file per unggahan' }, 400);
 
   const bucket = getSupabaseAdmin().storage.from('vtm-assets');
   const results = [];

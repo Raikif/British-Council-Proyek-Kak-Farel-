@@ -61,7 +61,7 @@ function safeMediaUrl(value: unknown) {
 }
 
 function validAssets(assets: unknown) {
-  if (!Array.isArray(assets) || assets.length > 20) return false;
+  if (!Array.isArray(assets) || assets.length > 50) return false;
   const names = new Set<string>();
   return assets.every((asset) => {
     if (!asset || typeof asset !== 'object' || Array.isArray(asset)) return false;
@@ -120,7 +120,7 @@ export async function POST(req: any, { params }: { params: Promise<{ moduleId: s
       return json({ error: 'Judul atau jenis materi tidak valid' }, 400);
     }
     if (type === 'game' && body.assets !== undefined && !validAssets(body.assets)) {
-      return json({ error: 'Aset game harus unik, berisi alt, dan maksimal 20 gambar' }, 400);
+      return json({ error: 'Aset game harus unik, berisi alt, dan maksimal 50 gambar' }, 400);
     }
     if (type === 'video' && !safeMediaUrl(body.video_url)) return json({ error: 'URL video harus menggunakan HTTPS' }, 400);
     if (type === 'file' && !safeMediaUrl(body.file_url)) return json({ error: 'URL file harus menggunakan HTTPS' }, 400);
@@ -177,10 +177,10 @@ export async function PUT(req: any, { params }: { params: Promise<{ moduleId: st
     if (body.content?.video_url !== undefined && !safeMediaUrl(body.content.video_url)) return json({ error: 'URL video harus menggunakan HTTPS' }, 400);
     if (body.content?.file_url !== undefined && !safeMediaUrl(body.content.file_url)) return json({ error: 'URL file harus menggunakan HTTPS' }, 400);
     if (body.content?.assets !== undefined && !validAssets(body.content.assets)) {
-      return json({ error: 'Aset game harus unik, berisi alt, dan maksimal 20 gambar' }, 400);
+      return json({ error: 'Aset game harus unik, berisi alt, dan maksimal 50 gambar' }, 400);
     }
-    if (body.content?.raw_html_game !== undefined && (typeof body.content.raw_html_game !== 'string' || body.content.raw_html_game.length > 100_000)) {
-      return json({ error: 'Kode game melewati batas 100 KB' }, 413);
+    if (body.content?.raw_html_game !== undefined && (typeof body.content.raw_html_game !== 'string' || body.content.raw_html_game.length > 2_000_000)) {
+      return json({ error: 'Kode game melewati batas 2 MB' }, 413);
     }
 
     const course = await collection.findOne({ _id: COURSE_ID });
