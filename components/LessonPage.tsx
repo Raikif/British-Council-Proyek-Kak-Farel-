@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { marked } from 'marked';
 import { useParams, useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -969,7 +970,7 @@ const [sidebarOpen, setSidebarOpen] = useState(false);
               <div className={styles.activityContent}>
                 <div
                   className={styles.articleContent}
-                  dangerouslySetInnerHTML={{ __html: currentLesson.body }}
+                  dangerouslySetInnerHTML={{ __html: marked.parse(currentLesson.body) }}
                 />
               </div>
             )}

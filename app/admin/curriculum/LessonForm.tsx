@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { useToast } from '@/components/Toast';
+import { marked } from 'marked';
 import RichTextEditor from './RichTextEditor';
 import styles from './curriculum.module.css';
 
-type LessonType = 'video' | 'article' | 'file' | 'standard_quiz' | 'game';
+type LessonType = 'video' | 'article' | 'reading' | 'file' | 'standard_quiz' | 'game';
 
 type QuestionType = 'multiple_choice' | 'short_answer';
 
@@ -409,7 +410,8 @@ export default function LessonForm({ moduleId, lessonId, initialData, onSaved, o
                 onChange={(event) => setForm({ ...form, type: event.target.value as LessonType })}
               >
                 <option value="video">Video</option>
-                <option value="article">Artikel / Bacaan</option>
+                <option value="article">Artikel / Bacaan (Rich Text)</option>
+                <option value="reading">Bacaan (Markdown)</option>
                 <option value="file">File / Dokumen</option>
                 <option value="standard_quiz">Kuis Standar</option>
                 <option value="game">Game</option>
@@ -499,6 +501,35 @@ export default function LessonForm({ moduleId, lessonId, initialData, onSaved, o
                 onChange={(value) => updateContent('body', value)}
                 placeholder="Tulis konten artikel di sini... (Ctrl+B: tebal, Ctrl+I: miring, Ctrl+U: garis bawah)"
               />
+            </div>
+          )}
+
+          {form.type === 'reading' && (
+            <div className={styles.formField}>
+              <label htmlFor="reading-body" className={styles.fieldLabel}>Isi Bacaan (Markdown) <span className={styles.required}>*</span></label>
+              <textarea
+                id="reading-body"
+                className={styles.fieldTextarea}
+                rows={16}
+                value={form.content.body}
+                onChange={(event) => updateContent('body', event.target.value)}
+                placeholder="Tulis konten bacaan menggunakan Markdown.
+
+Contoh:
+# Judul Bab
+
+## Subjudul
+
+Teks tebal dan miring.
+
+- Daftar poin 1
+- Daftar poin 2
+
+Link: https://example.com
+
+Kutipan penting"
+              />
+              <p className={styles.fieldHint}>Format yang didukung: judul (#), tebal, miring, daftar, link, kutipan, kode, dan garis horizontal. Konten akan ditampilkan otomatis dengan formatting yang rapi di kelas.</p>
             </div>
           )}
 
