@@ -961,7 +961,8 @@ const [sidebarOpen, setSidebarOpen] = useState(false);
                   title="Game"
                   allowFullScreen
                   className={styles.gameIframe}
-                  style={{ height: `${gameHeight}px` }}
+                  scrolling="no"
+                  style={{ height: `${gameHeight}px`, overflow: 'hidden', border: 0, display: 'block', width: '100%' }}
                 />
               </div>
             )}

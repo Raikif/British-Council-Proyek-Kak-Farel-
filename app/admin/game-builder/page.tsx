@@ -476,7 +476,8 @@ Game di-render di dalam iframe sandbox. Agar tinggi iframe menyesuaikan konten g
 1. Saat game selesai dimuat (DOMContentLoaded) dan setiap kali ukuran konten berubah, kirim tinggi konten ke parent:
    window.parent.postMessage({ type: 'VTM_GAME_RESIZE', height: document.documentElement.scrollHeight }, '*');
 2. Gunakan ResizeObserver atau setInterval untuk mendeteksi perubahan tinggi konten secara real-time.
-3. Pastikan html, body { margin: 0; padding: 0; height: auto; min-height: 100%; } agar scrollHeight akurat.
+3. Pastikan html, body { margin: 0; padding: 0; height: auto; min-height: 100%; overflow: hidden; } agar scrollHeight akurat dan TIDAK ada scrollbar di dalam game.
+4. JANGAN buat elemen dengan overflow: scroll atau overflow: auto di dalam game. Semua konten harus muat dalam satu layar tanpa scroll internal.
 
 ---
 INSTRUKSI ADMIN:
