@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { type Course } from '@/lib/course-data';
 import StudentNotifications from './StudentNotifications';
+import AppInstallPrompt from './AppInstallPrompt';
 import styles from './CourseLandingPage.module.css';
 
 interface CourseLandingPageProps {
@@ -19,6 +20,7 @@ export default function CourseLandingPage({ course }: CourseLandingPageProps) {
   const [expandedModule, setExpandedModule] = useState<string | null>(course.modules[0]?.id || null);
   const [testimonials, setTestimonials] = useState<FeaturedTestimonial[]>([]);
   const [testimonialRating, setTestimonialRating] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     fetch('/api/testimonials?public=1')
@@ -58,6 +60,31 @@ export default function CourseLandingPage({ course }: CourseLandingPageProps) {
             <Link href="/">Beranda</Link>
             <Link href="#curriculum-panel">Kurikulum</Link>
           </nav>
+          <button
+            className={styles.mobileMenuToggle}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Buka menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M3 12h18M3 6h18M3 18h18" />
+            </svg>
+          </button>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className={styles.mobileNav}
+            >
+              <Link href="/" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+                Beranda
+              </Link>
+              <Link href="#curriculum-panel" className={styles.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
+                Kurikulum
+              </Link>
+            </motion.div>
+          )}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <StudentNotifications />
             <Link href={firstLessonHref} className={styles.headerCTA}>Mulai belajar</Link>
@@ -248,6 +275,7 @@ export default function CourseLandingPage({ course }: CourseLandingPageProps) {
         </div>
         {course.lastUpdated && <p className={styles.lastUpdated}>Terbaru: {course.lastUpdated}</p>}
       </footer>
+      <AppInstallPrompt />
     </div>
   );
 }

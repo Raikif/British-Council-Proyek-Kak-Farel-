@@ -1,0 +1,68 @@
+{
+  "name": "RuangKelas - Voicing The Mute",
+  "short_name": "RuangKelas",
+  "description": "Kelas bahasa isyarat dan komunikasi inklusif. Gratis untuk semua.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EAEAEA",
+  "theme_color": "#F6872E",
+  "orientation": "portrait-primary",
+  "categories": ["education", "learning"],
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/logo.webp",
+      "sizes": "48x48",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/ilustrasiHeroSection.webp",
+      "sizes": "380x420",
+      "type": "image/webp",
+      "label": "Landing page RuangKelas"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Kurikulum",
+      "short_name": "Kurikulum",
+      "url": "/?tab=curriculum",
+      "icons": [{ "src": "/logo.webp", "sizes": "192x192", "type": "image/webp" }]
+    },
+    {
+      "name": "Mulai Belajar",
+      "short_name": "Mulai",
+      "url": "/",
+      "icons": [{ "src": "/logo.webp", "sizes": "192x192", "type": "image/webp" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}
